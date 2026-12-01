@@ -33,14 +33,6 @@ impl Drop for RawModeGuard {
 
 /// Run the modern non-fullscreen Inline TUI REPL using Ratatui's `Viewport::Inline`.
 pub fn run_inline_tui(engine: Engine, history: HistoryManager) -> io::Result<()> {
-    let initial_scale = engine.env.scale;
-    // Print a compact, unobtrusive banner into normal terminal scrollback
-    println!(
-        "bc0 {} — POSIX bc (scale={}, 内嵌科学/金融函数) | Tab:补全 Ctrl+R:历史 Ctrl+V/F2:变量 F1:帮助",
-        env!("CARGO_PKG_VERSION"),
-        initial_scale
-    );
-
     let _raw_guard = RawModeGuard::enter()?;
     let mut app = App::new(engine, history);
 
